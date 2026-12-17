@@ -5,7 +5,7 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
 const falhas = []; const ok = (c, m) => { if (!c) falhas.push(m); console.log((c ? 'PASSA ' : 'FALHA ') + m); };
 // 1. todas as páginas: status, título, descrição, canonical, h1 único, og, json-ld válido, sem erro de console, sem rolagem horizontal
 const paginas = [...fs.readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace('https://carneirocabral.adv.br', B));
-ok(paginas.length === 20, `sitemap com 20 páginas (achou ${paginas.length})`);
+ok(paginas.length === 22, `sitemap com 22 páginas (achou ${paginas.length})`);
 const titulos = new Set();
 for (const w of [1440, 390]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
@@ -50,7 +50,7 @@ await p.click('.formulario button[type=submit]');
 const u = await p.evaluate(() => window.__aberto);
 ok(u && u.startsWith('https://wa.me/5565936181181?text=') && decodeURIComponent(u).includes('Maria Teste') && decodeURIComponent(u).includes('Cuiabá'), `formulário Cuiabá → WhatsApp de Cuiabá: ${u?.slice(0,60)}`);
 await p.selectOption('#f-cidade', 'goiania'); await p.click('.formulario button[type=submit]');
-ok((await p.evaluate(() => window.__aberto)).startsWith('https://wa.me/5561947560317'), 'formulário Goiânia → WhatsApp (61)');
+ok((await p.evaluate(() => window.__aberto)).startsWith('https://wa.me/5562992440098'), 'formulário Goiânia → WhatsApp (62)');
 // 4. botão flutuante
 await p.mouse.wheel(0, 1200); await p.waitForTimeout(900);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.zap')).opacity === '1'), 'WhatsApp flutuante aparece ao rolar');

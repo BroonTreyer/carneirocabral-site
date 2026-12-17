@@ -59,4 +59,4 @@ Se você chegou a **pagar** uma cobrança indevida, o **art. 42 do CDC** prevê 
 
 A maioria desses processos tramita nos **Juizados Especiais Cíveis**. São ações rápidas, em geral com audiência de conciliação logo no início, que muitas vezes resolve o problema por acordo.
 
-Veja como o escritório atua em [Direito do Consumidor](/atuacao/direito-do-consumidor/) e converse com a equipe em [Goiânia](/advogados-em-goiania/), [Cuiabá](/advogados-em-cuiaba/) ou [Brasília](/advogados-em-brasilia/).
+Veja como o escritório atua em [Direito do Consumidor](/atuacao/direito-do-consumidor/) e converse com a equipe em [Goiânia](/advogados-em-goiania/), [Cuiabá](/advogados-em-cuiaba/), [Brasília](/advogados-em-brasilia/), [Belo Horizonte](/advogados-em-belo-horizonte/) ou [Salvador](/advogados-em-salvador/).

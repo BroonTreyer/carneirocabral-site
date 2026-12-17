@@ -67,4 +67,4 @@ Registre o problema **ainda no aeroporto**, no balcão da companhia, e guarde o 
 
 Casos assim costumam tramitar nos **Juizados Especiais Cíveis**, procedimento mais simples e rápido. Em causas de até 20 salários mínimos, a ação pode ser proposta mesmo sem advogado, mas a orientação técnica ajuda a reunir as provas certas e a calcular corretamente os valores.
 
-Conheça a atuação do escritório em [Direito do Consumidor](/atuacao/direito-do-consumidor/) e fale com a equipe em [Brasília](/advogados-em-brasilia/), [Goiânia](/advogados-em-goiania/) ou [Cuiabá](/advogados-em-cuiaba/).
+Conheça a atuação do escritório em [Direito do Consumidor](/atuacao/direito-do-consumidor/) e fale com a equipe em [Brasília](/advogados-em-brasilia/), [Goiânia](/advogados-em-goiania/), [Cuiabá](/advogados-em-cuiaba/), [Belo Horizonte](/advogados-em-belo-horizonte/) ou [Salvador](/advogados-em-salvador/).

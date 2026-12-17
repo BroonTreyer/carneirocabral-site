@@ -1,21 +1,23 @@
 ---
-// Mapa dos três estados (contornos oficiais do IBGE), com as capitais onde o escritório atende.
+// Mapa dos estados (contornos oficiais do IBGE), com as capitais onde o escritório atende.
 import { MAPA } from '../data/mapa';
-import { CIDADES } from '../data/site';
+import { CIDADES, NOMES_CIDADES } from '../data/site';
 const { largura: W, altura: H, estados, vizinhos, pontos, rotulos } = MAPA;
-const capitalDe: Record<string, string> = { MT: 'cuiaba', GO: 'goiania', DF: 'brasilia' };
-const nomeEstado: Record<string, string> = { MT: 'Mato Grosso', GO: 'Goiás', DF: 'Distrito Federal' };
+const capitalDe: Record<string, string> = { MT: 'cuiaba', GO: 'goiania', DF: 'brasilia', MG: 'belo-horizonte', BA: 'salvador' };
+const nomeEstado: Record<string, string> = { MT: 'Mato Grosso', GO: 'Goiás', DF: 'Distrito Federal', MG: 'Minas Gerais', BA: 'Bahia' };
 const rotuloCidade: Record<string, { dx: number; dy: number; anchor: string }> = {
   cuiaba: { dx: 14, dy: 22, anchor: 'start' },
   goiania: { dx: -14, dy: 24, anchor: 'end' },
-  brasilia: { dx: 14, dy: -12, anchor: 'start' },
+  brasilia: { dx: 12, dy: -10, anchor: 'start' },
+  'belo-horizonte': { dx: 0, dy: 26, anchor: 'middle' },
+  salvador: { dx: -12, dy: 22, anchor: 'end' },
 };
 const cidade = (slug: string) => CIDADES.find((c) => c.slug === slug)!;
 // GO vem antes do DF para o DF ficar por cima
 const ordem = [...estados].sort((a, b) => (a.uf === 'DF' ? 1 : b.uf === 'DF' ? -1 : 0));
 ---
 <svg class="mapa" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="mapa-titulo">
-  <title id="mapa-titulo">Mapa de Mato Grosso, Goiás e Distrito Federal com os escritórios em Cuiabá, Goiânia e Brasília</title>
+  <title id="mapa-titulo">Mapa do Brasil central com os escritórios em {NOMES_CIDADES}</title>
   <g class="mapa__vizinhos" aria-hidden="true">
     {vizinhos.map((v) => <path d={v.d} />)}
   </g>
@@ -25,7 +27,7 @@ const ordem = [...estados].sort((a, b) => (a.uf === 'DF' ? 1 : b.uf === 'DF' ? -
     </a>
   ))}
   <g class="mapa__rotulos" aria-hidden="true">
-    {(['MT', 'GO'] as const).map((uf) => <text x={rotulos[uf][0]} y={rotulos[uf][1]} text-anchor="middle">{nomeEstado[uf]}</text>)}
+    {(['MT', 'GO', 'MG', 'BA'] as const).map((uf) => <text x={rotulos[uf][0]} y={rotulos[uf][1]} text-anchor="middle">{nomeEstado[uf]}</text>)}
   </g>
   <g class="mapa__cidades" aria-hidden="true">
     {Object.entries(pontos).map(([slug, [x, y]]) => (

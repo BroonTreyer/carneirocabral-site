@@ -1,5 +1,5 @@
 ---
-import { SITE, TELEFONES, CIDADES } from '../data/site';
+import { SITE, CANAIS, CIDADES } from '../data/site';
 interface Props { cidadePadrao?: string }
 const { cidadePadrao = '' } = Astro.props;
 const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.');
@@ -10,18 +10,14 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
       <h2 id="contato-titulo" class="titulo titulo--claro">Fale com o escritório</h2>
       <p class="paragrafo paragrafo--claro">Conte brevemente o que está acontecendo. Respondemos para marcar uma conversa, presencial ou por videochamada.</p>
       <ul class="canais">
-        <li>
-          <a class="canal" href={`https://wa.me/${TELEFONES.brasilia.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
-            <span class="canal__rotulo">WhatsApp Brasília e Goiânia</span>
-            <span class="canal__valor">{TELEFONES.brasilia.exibicao}</span>
-          </a>
-        </li>
-        <li>
-          <a class="canal" href={`https://wa.me/${TELEFONES.cuiaba.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
-            <span class="canal__rotulo">WhatsApp Cuiabá</span>
-            <span class="canal__valor">{TELEFONES.cuiaba.exibicao}</span>
-          </a>
-        </li>
+        {CANAIS.map((c) => (
+          <li>
+            <a class="canal" href={`https://wa.me/${c.telefone.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
+              <span class="canal__rotulo">WhatsApp {c.rotulo}</span>
+              <span class="canal__valor">{c.telefone.exibicao}</span>
+            </a>
+          </li>
+        ))}
         <li>
           <a class="canal" href={`mailto:${SITE.email}`}>
             <span class="canal__rotulo">E-mail</span>
@@ -57,7 +53,7 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
     </form>
   </div>
 </section>
-<script define:vars={{ numeros: { goiania: TELEFONES.brasilia.whatsapp, brasilia: TELEFONES.brasilia.whatsapp, cuiaba: TELEFONES.cuiaba.whatsapp }, nomes: Object.fromEntries(CIDADES.map((c) => [c.slug, c.nome])) }}>
+<script define:vars={{ numeros: Object.fromEntries(CIDADES.map((c) => [c.slug, c.telefone.whatsapp])), nomes: Object.fromEntries(CIDADES.map((c) => [c.slug, c.nome])) }}>
   document.querySelectorAll('[data-formulario]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();

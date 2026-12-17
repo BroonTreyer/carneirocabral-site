@@ -1,6 +1,6 @@
 // Resumo do site para buscadores e assistentes de IA (padrão llms.txt). Gerado a partir dos dados do site.
 import { getCollection } from 'astro:content';
-import { SITE, AREAS, CIDADES, TELEFONES, NUMEROS } from '../data/site';
+import { SITE, AREAS, CIDADES, CANAIS, NUMEROS, listar } from '../data/site';
 
 export async function GET() {
   const artigos = (await getCollection('artigos')).sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime());
@@ -8,9 +8,9 @@ export async function GET() {
   const linhas = [
     `# ${SITE.nomeCompleto}`,
     '',
-    `> Escritório de advocacia com atendimento em Goiânia (GO), Cuiabá (MT) e Brasília (DF). Mais de ${n('processos')?.valor.toLocaleString('pt-BR')} processos acompanhados, mais de ${n('clientes')?.valor.toLocaleString('pt-BR')} clientes atendidos e ${n('advogados')?.valor} advogados.`,
+    `> Escritório de advocacia com atendimento em ${listar(CIDADES.map((c) => `${c.nome} (${c.uf})`))}. Mais de ${n('processos')?.valor.toLocaleString('pt-BR')} processos acompanhados, mais de ${n('clientes')?.valor.toLocaleString('pt-BR')} clientes atendidos e ${n('advogados')?.valor} advogados.`,
     '',
-    `Contato: ${SITE.email} · WhatsApp Brasília e Goiânia ${TELEFONES.brasilia.exibicao} · WhatsApp Cuiabá ${TELEFONES.cuiaba.exibicao}`,
+    `Contato: ${SITE.email} · ${CANAIS.map((c) => `WhatsApp ${c.rotulo} ${c.telefone.exibicao}`).join(' · ')}`,
     '',
     '## Áreas de atuação',
     ...AREAS.map((a) => `- [${a.titulo}](${SITE.url}/atuacao/${a.slug}/): ${a.texto}`),

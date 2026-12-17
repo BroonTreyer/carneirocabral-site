@@ -44,7 +44,7 @@ for (const arq of fs.readdirSync(PASTA).filter((a) => a.endsWith('.md'))) {
       <div><div class="marca">CARNEIRO CABRAL</div><div class="sub">ADVOGADOS ASSOCIADOS</div></div></div>
     <div class="area">${esc(area)}</div><div class="filete"></div>
     <h1>${esc(titulo)}</h1>
-    <div class="rodape">carneirocabral.adv.br · Goiânia, Cuiabá e Brasília</div>
+    <div class="rodape">carneirocabral.adv.br · Goiânia, Cuiabá, Brasília, Belo Horizonte e Salvador</div>
   </body></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(150);

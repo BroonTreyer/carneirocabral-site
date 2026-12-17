@@ -19,7 +19,7 @@ export const NUMEROS = [
   { valor: 25000, prefixo: '+', rotulo: 'processos acompanhados' },
   { valor: 9000, prefixo: '+', rotulo: 'clientes atendidos' },
   { valor: 11, prefixo: '', rotulo: 'advogados na equipe' },
-  { valor: 3, prefixo: '', rotulo: 'capitais do Centro-Oeste' },
+  { valor: 5, prefixo: '', rotulo: 'capitais com escritório' },
 ];
 
 // EQUIPE — preencher com dados e fotos REAIS. O carrossel só aparece quando houver pessoas aqui.
@@ -28,7 +28,8 @@ export type Pessoa = { nome: string; cargo: string; oab: string; foto: string; c
 // Na versão publicada só aparece quem tiver NOME preenchido. Na prévia (PREVIA_EQUIPE=1) aparecem todos.
 export const EQUIPE: Pessoa[] = [
   { nome: 'Matheus Carneiro', cargo: 'Advogado', oab: '', foto: 'advogado-1.jpg' },
-  { nome: 'David Maykon Cabral', cargo: 'Advogado', oab: '', foto: 'advogado-2.jpg' },
+  // 17/12/2026: nome retirado a pedido; a foto só volta ao ar quando houver o nome de quem está nela
+  { nome: '', cargo: 'Advogado', oab: '', foto: 'advogado-2.jpg' },
   { nome: 'Daniela Martins', cargo: 'Advogada', oab: '', foto: 'advogado-3.jpg' },
   { nome: 'Victória Avellar', cargo: 'Advogada', oab: '', foto: 'advogado-4.jpg' },
   { nome: 'Pedro Krust', cargo: 'Advogado', oab: '', foto: 'advogado-5.jpg' },
@@ -47,8 +48,9 @@ export const CREDITOS = [
 
 export type Telefone = { exibicao: string; e164: string; whatsapp: string };
 
-export const TELEFONES: Record<'brasilia' | 'cuiaba', Telefone> = {
-  brasilia: { exibicao: '(61) 94756-0317', e164: '+5561947560317', whatsapp: '5561947560317' },
+// 17/12/2026: o número principal é o WhatsApp conectado ao atendimento. Ao trocar aqui, o site inteiro acompanha.
+export const TELEFONES: Record<'principal' | 'cuiaba', Telefone> = {
+  principal: { exibicao: '(62) 99244-0098', e164: '+5562992440098', whatsapp: '5562992440098' },
   cuiaba: { exibicao: '(65) 93618-1181', e164: '+5565936181181', whatsapp: '5565936181181' },
 };
 
@@ -73,7 +75,7 @@ export const CIDADES: Cidade[] = [
     nome: 'Goiânia',
     uf: 'GO',
     estado: 'Goiás',
-    telefone: TELEFONES.brasilia,
+    telefone: TELEFONES.principal,
     lat: -16.6869,
     lon: -49.2648,
     endereco: '',
@@ -107,7 +109,7 @@ export const CIDADES: Cidade[] = [
     nome: 'Brasília',
     uf: 'DF',
     estado: 'Distrito Federal',
-    telefone: TELEFONES.brasilia,
+    telefone: TELEFONES.principal,
     lat: -15.7939,
     lon: -47.8828,
     endereco: '',
@@ -119,7 +121,51 @@ export const CIDADES: Cidade[] = [
     foto: 'brasilia-ponte-jk',
     legenda: 'Ponte JK, Brasília',
   },
+  {
+    slug: 'belo-horizonte',
+    nome: 'Belo Horizonte',
+    uf: 'MG',
+    estado: 'Minas Gerais',
+    telefone: TELEFONES.principal,
+    lat: -19.9167,
+    lon: -43.9345,
+    endereco: '',
+    texto: [
+      'Em Belo Horizonte, atendemos pessoas, empresas e produtores de Minas Gerais, da capital ao interior, com reuniões presenciais agendadas e acompanhamento a distância quando for mais prático para o cliente.',
+      'Acompanhamos processos na Justiça estadual, inclusive nos Juizados Especiais, na Justiça Federal e na Justiça do Trabalho em Minas Gerais, além do trabalho consultivo, que resolve muitos problemas antes que cheguem ao Judiciário.',
+    ],
+    tribunais: ['Tribunal de Justiça de Minas Gerais (TJMG)', 'Justiça Federal em Minas Gerais (TRF6)', 'Tribunal Regional do Trabalho da 3ª Região'],
+    foto: 'escritorio-reuniao',
+    legenda: 'Sala de reunião do Carneiro Cabral',
+  },
+  {
+    slug: 'salvador',
+    nome: 'Salvador',
+    uf: 'BA',
+    estado: 'Bahia',
+    telefone: TELEFONES.principal,
+    lat: -12.9777,
+    lon: -38.5016,
+    endereco: '',
+    texto: [
+      'Em Salvador, atendemos pessoas, empresas e produtores de toda a Bahia, do litoral ao oeste do estado, com reuniões presenciais agendadas e acompanhamento a distância quando for mais prático para o cliente.',
+      'Acompanhamos processos na Justiça estadual, inclusive nos Juizados Especiais, na Justiça Federal e na Justiça do Trabalho na Bahia, além do trabalho consultivo, que resolve muitos problemas antes que cheguem ao Judiciário.',
+    ],
+    tribunais: ['Tribunal de Justiça da Bahia (TJBA)', 'Justiça Federal na Bahia (TRF1)', 'Tribunal Regional do Trabalho da 5ª Região'],
+    foto: 'escritorio-recepcao',
+    legenda: 'Recepção do Carneiro Cabral',
+  },
 ];
+
+const lista = (itens: string[]) => new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(itens);
+/** "Goiânia, Cuiabá, Brasília, Belo Horizonte e Salvador" */
+export const NOMES_CIDADES = lista(CIDADES.map((c) => c.nome));
+export const listar = lista;
+/** Um item por telefone, com as cidades que ele atende. */
+export const CANAIS = Object.values(TELEFONES).map((telefone) => {
+  const cidades = CIDADES.filter((c) => c.telefone === telefone);
+  return { telefone, rotulo: lista(cidades.map((c) => c.nome)), ufs: cidades.map((c) => c.uf) };
+});
 
 // ÁREAS DE ATUAÇÃO — confirmar com o escritório antes de publicar.
 export type Area = {
@@ -139,7 +185,7 @@ export const AREAS: Area[] = [
     icone: 'consumidor',
     titulo: 'Direito do Consumidor',
     texto: 'Problemas com bancos, planos de saúde, companhias aéreas, operadoras e lojas: cobranças indevidas, negativações e falhas na prestação de serviço.',
-    descricao: 'Advogados em Direito do Consumidor em Goiânia, Cuiabá e Brasília: voos cancelados, cobranças indevidas, negativação, planos de saúde e bancos.',
+    descricao: 'Advogados em Direito do Consumidor em Goiânia, Cuiabá, Brasília, BH e Salvador: voos cancelados, cobranças indevidas, negativação, planos de saúde e bancos.',
     intro: [
       'Voo cancelado, cobrança que você não reconhece, nome negativado sem motivo, plano de saúde que negou um procedimento: situações assim são comuns e o Código de Defesa do Consumidor oferece instrumentos claros para resolvê-las.',
       'Analisamos o caso, reunimos as provas e indicamos o caminho mais adequado, seja a reclamação administrativa, o acordo com a empresa ou a ação judicial, inclusive nos Juizados Especiais.',
@@ -164,7 +210,7 @@ export const AREAS: Area[] = [
     icone: 'empresa',
     titulo: 'Direito Empresarial',
     texto: 'Constituição e alteração de sociedades, acordos entre sócios, contratos comerciais e prevenção de litígios na rotina da empresa.',
-    descricao: 'Assessoria jurídica empresarial em Goiânia, Cuiabá e Brasília: sociedades, acordos de sócios, contratos comerciais e prevenção de litígios.',
+    descricao: 'Assessoria jurídica empresarial em Goiânia, Cuiabá, Brasília, BH e Salvador: sociedades, acordos de sócios, contratos comerciais e prevenção de litígios.',
     intro: [
       'Empresas tomam decisões jurídicas todos os dias, muitas vezes sem perceber: ao contratar um fornecedor, admitir um sócio, assinar um contrato com cliente ou cobrar um pagamento atrasado.',
       'Oferecemos assessoria contínua ou pontual para que essas decisões sejam tomadas com segurança, reduzindo riscos e evitando que pequenos problemas se transformem em processos.',
@@ -189,7 +235,7 @@ export const AREAS: Area[] = [
     icone: 'trabalho',
     titulo: 'Direito do Trabalho',
     texto: 'Orientação a empregados e empregadores, cálculo de verbas, acordos e atuação em reclamações trabalhistas.',
-    descricao: 'Advogados trabalhistas em Goiânia, Cuiabá e Brasília: orientação a empregados e empresas, verbas rescisórias, acordos e reclamações trabalhistas.',
+    descricao: 'Advogados trabalhistas em Goiânia, Cuiabá, Brasília, BH e Salvador: orientação a empregados e empresas, verbas rescisórias, acordos e reclamações trabalhistas.',
     intro: [
       'A relação de trabalho envolve direitos e deveres dos dois lados. Uma rescisão feita sem cuidado, horas extras não registradas ou um afastamento mal conduzido podem gerar conflitos longos e caros.',
       'Orientamos empregados que querem entender e reivindicar seus direitos e empresas que precisam cumprir a legislação e se defender em reclamações trabalhistas.',
@@ -214,7 +260,7 @@ export const AREAS: Area[] = [
     icone: 'agro',
     titulo: 'Direito Agrário e Agronegócio',
     texto: 'Contratos rurais, arrendamento e parceria, regularização de imóveis rurais e questões ligadas à produção no campo.',
-    descricao: 'Advocacia em Direito Agrário e Agronegócio em Goiás, Mato Grosso e Distrito Federal: contratos rurais, arrendamento, parceria e imóveis rurais.',
+    descricao: 'Advocacia em Direito Agrário e Agronegócio em GO, MT, DF, MG e BA: contratos rurais, arrendamento, parceria e imóveis rurais.',
     intro: [
       'Goiás e Mato Grosso estão entre os maiores produtores do país, e a atividade no campo depende de contratos, crédito, posse da terra e regularidade documental.',
       'Atendemos produtores, famílias e empresas do agronegócio em questões que vão da redação de um contrato de arrendamento à regularização de imóveis rurais e à solução de conflitos ligados à produção.',
@@ -230,7 +276,7 @@ export const AREAS: Area[] = [
     ],
     perguntas: [
       { p: 'Arrendamento e parceria rural são a mesma coisa?', r: 'Não. No arrendamento, o proprietário recebe um valor fixo pelo uso da terra. Na parceria, os riscos e os resultados da produção são divididos entre as partes, conforme o contrato.' },
-      { p: 'Vocês atendem propriedades no interior?', r: 'Sim. Atendemos clientes de todo o interior de Goiás e de Mato Grosso, com reuniões presenciais agendadas ou por videochamada.' },
+      { p: 'Vocês atendem propriedades no interior?', r: 'Sim. Atendemos clientes do interior de Goiás, de Mato Grosso, de Minas Gerais e da Bahia, com reuniões presenciais agendadas ou por videochamada.' },
       { p: 'Como planejar a sucessão da propriedade rural?', r: 'O planejamento pode envolver testamento, doação com reserva de usufruto, acordos entre herdeiros e, em alguns casos, a constituição de uma empresa familiar. A melhor combinação depende do tamanho do patrimônio, da família e da atividade.' },
     ],
   },
@@ -239,7 +285,7 @@ export const AREAS: Area[] = [
     icone: 'familia',
     titulo: 'Família e Sucessões',
     texto: 'Divórcio, guarda, pensão alimentícia, inventário, partilha de bens e planejamento sucessório.',
-    descricao: 'Advogados de Família e Sucessões em Goiânia, Cuiabá e Brasília: divórcio, guarda, pensão alimentícia, inventário e planejamento sucessório.',
+    descricao: 'Advogados de Família e Sucessões em Goiânia, Cuiabá, Brasília, BH e Salvador: divórcio, guarda, pensão alimentícia, inventário e planejamento sucessório.',
     intro: [
       'Questões de família pedem conhecimento técnico e, ao mesmo tempo, sensibilidade. Divórcio, guarda dos filhos e inventário mexem com a vida das pessoas em momentos delicados.',
       'Sempre que possível, priorizamos soluções consensuais, que costumam ser mais rápidas e menos desgastantes para todos, sem abrir mão da defesa firme dos interesses do cliente quando o acordo não é possível.',
@@ -264,7 +310,7 @@ export const AREAS: Area[] = [
     icone: 'previdencia',
     titulo: 'Direito Previdenciário',
     texto: 'Aposentadorias, auxílio por incapacidade, pensão por morte, BPC/LOAS e revisões. Do pedido ao INSS à ação na Justiça.',
-    descricao: 'Direito Previdenciário em Goiânia, Cuiabá e Brasília: aposentadoria, auxílio por incapacidade, pensão por morte, BPC/LOAS e benefícios negados pelo INSS.',
+    descricao: 'Direito Previdenciário em Goiânia, Cuiabá, Brasília, BH e Salvador: aposentadoria, auxílio por incapacidade, pensão por morte, BPC/LOAS e INSS negado.',
     intro: [
       'Um benefício negado pelo INSS costuma chegar num momento difícil: depois de um afastamento por doença, da perda de alguém da família ou de uma vida inteira de trabalho que agora precisa ser reconhecida.',
       'Analisamos o histórico de contribuições, os laudos e as decisões do INSS para encontrar o melhor caminho, seja um novo pedido bem instruído, o recurso administrativo ou a ação judicial.',

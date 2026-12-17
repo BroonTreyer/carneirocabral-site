@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Contato from '../components/Contato.astro';
 import Icone from '../components/Icone.astro';
 import { Image } from 'astro:assets';
-import { AREAS, CIDADES, SITE, type Cidade } from '../data/site';
+import { AREAS, CIDADES, SITE, listar, type Cidade } from '../data/site';
 import { foto } from '../data/fotos';
 
 export function getStaticPaths() {
@@ -91,7 +91,7 @@ const schema = [
 
   <section class="chamada">
     <div class="conteiner chamada__grade">
-      <p class="chamada__texto">Também atendemos em {outras.map((o) => o.nome).join(' e ')}.</p>
+      <p class="chamada__texto">Também atendemos em {listar(outras.map((o) => o.nome))}.</p>
       <div class="recepcao__acoes">
         {outras.map((o) => <a class="botao botao--contorno" href={`/advogados-em-${o.slug}/`}>Advogados em {o.nome}</a>)}
       </div>

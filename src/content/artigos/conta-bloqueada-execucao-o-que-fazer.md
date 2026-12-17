@@ -57,4 +57,4 @@ Mesmo quando a dívida é legítima, há alternativas. O CPC permite **parcelar 
 
 O mesmo processo serve a quem tem valores a receber. Um título bem documentado permite **execução direta**, sem necessidade de uma ação de conhecimento prévia, com bloqueio de valores, penhora de bens e protesto.
 
-Conheça a atuação do escritório em [Direito Empresarial](/atuacao/direito-empresarial/) e fale com a equipe em [Cuiabá](/advogados-em-cuiaba/), [Goiânia](/advogados-em-goiania/) ou [Brasília](/advogados-em-brasilia/).
+Conheça a atuação do escritório em [Direito Empresarial](/atuacao/direito-empresarial/) e fale com a equipe em [Cuiabá](/advogados-em-cuiaba/), [Goiânia](/advogados-em-goiania/), [Brasília](/advogados-em-brasilia/), [Belo Horizonte](/advogados-em-belo-horizonte/) ou [Salvador](/advogados-em-salvador/).

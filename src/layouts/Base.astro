@@ -14,7 +14,7 @@ import '../styles/artigos.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import WhatsappFlutuante from '../components/WhatsappFlutuante.astro';
-import { SITE, CIDADES, TELEFONES, EQUIPE, NUMEROS } from '../data/site';
+import { SITE, CIDADES, TELEFONES, CANAIS, EQUIPE, NUMEROS } from '../data/site';
 
 interface Props {
   titulo: string;
@@ -46,13 +46,10 @@ const organizacao = {
   logo: `${SITE.url}/logo.png`,
   image: og,
   email: SITE.email,
-  telephone: TELEFONES.brasilia.e164,
+  telephone: TELEFONES.principal.e164,
   priceRange: 'Sob consulta',
   areaServed: CIDADES.map((c) => ({ '@type': 'City', name: `${c.nome} - ${c.uf}` })),
-  contactPoint: [
-    { '@type': 'ContactPoint', telephone: TELEFONES.brasilia.e164, contactType: 'customer service', areaServed: ['DF', 'GO'], availableLanguage: 'Portuguese' },
-    { '@type': 'ContactPoint', telephone: TELEFONES.cuiaba.e164, contactType: 'customer service', areaServed: 'MT', availableLanguage: 'Portuguese' },
-  ],
+  contactPoint: CANAIS.map((c) => ({ '@type': 'ContactPoint', telephone: c.telefone.e164, contactType: 'customer service', areaServed: c.ufs, availableLanguage: 'Portuguese' })),
   sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
   numberOfEmployees: { '@type': 'QuantitativeValue', value: NUMEROS.find((n) => n.rotulo.includes('advogados'))?.valor },
   employee: EQUIPE.filter((p) => p.nome).map((p) => ({ '@type': 'Person', name: p.nome, jobTitle: p.cargo })),

@@ -1,6 +1,6 @@
 ---
 import Monograma from './Monograma.astro';
-import { SITE, CIDADES, TELEFONES, AREAS } from '../data/site';
+import { SITE, CIDADES, CANAIS, AREAS } from '../data/site';
 const ano = new Date().getFullYear();
 ---
 <footer class="rodape">
@@ -14,8 +14,7 @@ const ano = new Date().getFullYear();
       <h2 class="rodape__titulo">Contato</h2>
       <ul class="rodape__lista">
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><a href={`tel:${TELEFONES.brasilia.e164}`}>{TELEFONES.brasilia.exibicao}</a> (Brasília e Goiânia)</li>
-        <li><a href={`tel:${TELEFONES.cuiaba.e164}`}>{TELEFONES.cuiaba.exibicao}</a> (Cuiabá)</li>
+        {CANAIS.map((c) => <li><a href={`tel:${c.telefone.e164}`}>{c.telefone.exibicao}</a> ({c.rotulo})</li>)}
       </ul>
     </div>
     <div>

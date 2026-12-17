@@ -7,7 +7,7 @@ import Contato from '../components/Contato.astro';
 import Icone from '../components/Icone.astro';
 import Numeros from '../components/Numeros.astro';
 import Equipe from '../components/Equipe.astro';
-import { AREAS, ETAPAS, PERGUNTAS, CIDADES, PILARES, TELEFONES } from '../data/site';
+import { AREAS, ETAPAS, PERGUNTAS, CIDADES, NOMES_CIDADES, PILARES, TELEFONES } from '../data/site';
 import { foto } from '../data/fotos';
 import { getCollection } from 'astro:content';
 const artigos = (await getCollection('artigos')).sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime()).slice(0, 3);
@@ -20,8 +20,8 @@ const faq = {
 const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.');
 ---
 <Base
-  titulo="Carneiro Cabral Advogados Associados | Goiânia, Cuiabá e Brasília"
-  descricao="Escritório com mais de 25 mil processos acompanhados e 11 advogados em Goiânia, Cuiabá e Brasília. Consumidor, Empresarial, Trabalho, Agro, Família e Previdenciário."
+  titulo="Carneiro Cabral | Goiânia, Cuiabá, Brasília, BH e Salvador"
+  descricao="Escritório com mais de 25 mil processos e 11 advogados em Goiânia, Cuiabá, Brasília, BH e Salvador. Consumidor, Empresarial, Trabalho, Agro, Família e INSS."
   schema={[faq]}
 >
   <!-- Abertura: a recepção do escritório, com a marca como na parede -->
@@ -34,10 +34,10 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
       <div class="abertura__texto">
         <span class="abertura__filete" aria-hidden="true"></span>
         <h1 id="titulo-principal" class="abertura__titulo">Advocacia que conhece o&nbsp;Centro-Oeste.</h1>
-        <p class="abertura__lead">Atendemos pessoas, empresas e produtores rurais em Goiânia, Cuiabá e Brasília, com uma equipe de 11 advogados e um compromisso simples: estudar cada caso a fundo e explicar tudo com clareza.</p>
+        <p class="abertura__lead">Atendemos pessoas, empresas e produtores rurais em {NOMES_CIDADES}, com uma equipe de 11 advogados e um compromisso simples: estudar cada caso a fundo e explicar tudo com clareza.</p>
         <div class="abertura__acoes">
           <a class="botao botao--ouro" href="#contato">Agendar atendimento</a>
-          <a class="botao botao--contorno" href={`https://wa.me/${TELEFONES.brasilia.whatsapp}?text=${msg}`} target="_blank" rel="noopener"><Icone nome="whatsapp" class="botao__icone" />Falar pelo WhatsApp</a>
+          <a class="botao botao--contorno" href={`https://wa.me/${TELEFONES.principal.whatsapp}?text=${msg}`} target="_blank" rel="noopener"><Icone nome="whatsapp" class="botao__icone" />Falar pelo WhatsApp</a>
         </div>
       </div>
     </div>
@@ -52,7 +52,7 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
       <div class="manifesto__texto">
         <h2 id="escritorio-titulo" class="titulo" data-revelar>Por trás de cada número de processo, há alguém esperando uma resposta.</h2>
         <p class="paragrafo paragrafo--destaque" data-revelar>Uma família à espera de um inventário. Uma empresa que precisa continuar funcionando. Uma safra que não pode parar por causa de um contrato mal resolvido.</p>
-        <p class="paragrafo" data-revelar>Com escritórios em Goiânia, Cuiabá e Brasília, o Carneiro Cabral conhece as distâncias e o ritmo do Centro-Oeste. E sabe que, para quem nos procura, o problema é sempre urgente.</p>
+        <p class="paragrafo" data-revelar>Com escritórios em {NOMES_CIDADES}, o Carneiro Cabral conhece as distâncias e o ritmo do Centro-Oeste. E sabe que, para quem nos procura, o problema é sempre urgente.</p>
         <p class="paragrafo" data-revelar>São mais de 25 mil processos acompanhados, e cada um segue o mesmo método: ler tudo, explicar tudo e decidir junto com o cliente.</p>
       </div>
       <figure class="colagem colagem--unica" data-revelar>
@@ -169,8 +169,8 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
     <div class="conteiner">
       <div class="onde">
         <div class="onde__texto">
-          <h2 id="onde-titulo" class="titulo titulo--claro" data-revelar>Três capitais, uma só equipe.</h2>
-          <p class="paragrafo paragrafo--claro" data-revelar>Os escritórios de Goiânia, Cuiabá e Brasília trabalham juntos. Um caso que começa em uma cidade pode contar com a equipe das outras duas sempre que for preciso.</p>
+          <h2 id="onde-titulo" class="titulo titulo--claro" data-revelar>Cinco capitais, uma só equipe.</h2>
+          <p class="paragrafo paragrafo--claro" data-revelar>Os escritórios de {NOMES_CIDADES} trabalham juntos. Um caso que começa em uma cidade pode contar com a equipe das outras sempre que for preciso.</p>
         </div>
         <Mapa />
       </div>

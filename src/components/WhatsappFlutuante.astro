@@ -1,22 +1,18 @@
 ---
 import Icone from './Icone.astro';
-import { TELEFONES } from '../data/site';
+import { CANAIS } from '../data/site';
 const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.');
-const opcoes = [
-  { rotulo: 'Brasília e Goiânia', tel: TELEFONES.brasilia },
-  { rotulo: 'Cuiabá', tel: TELEFONES.cuiaba },
-];
 ---
 <div class="zap" data-zap>
   <div class="zap__painel" id="zap-painel" role="dialog" aria-label="Escolha o escritório para conversar pelo WhatsApp" hidden>
     <p class="zap__titulo">Fale pelo WhatsApp</p>
     <p class="zap__texto">Escolha o escritório mais próximo de você.</p>
     <ul class="zap__lista">
-      {opcoes.map((o) => (
+      {CANAIS.map((o) => (
         <li>
-          <a class="zap__opcao" href={`https://wa.me/${o.tel.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
+          <a class="zap__opcao" href={`https://wa.me/${o.telefone.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
             <span class="zap__cidade">{o.rotulo}</span>
-            <span class="zap__numero">{o.tel.exibicao}</span>
+            <span class="zap__numero">{o.telefone.exibicao}</span>
           </a>
         </li>
       ))}
