@@ -1,12 +1,13 @@
 ---
-// Mapa dos estados (contornos oficiais do IBGE), com as capitais onde o escritório atende.
+// Mapa dos estados (contornos oficiais do IBGE), com as cidades onde o escritório atende.
 import { MAPA } from '../data/mapa';
 import { CIDADES, NOMES_CIDADES } from '../data/site';
 const { largura: W, altura: H, estados, vizinhos, pontos, rotulos } = MAPA;
 const capitalDe: Record<string, string> = { MT: 'cuiaba', GO: 'goiania', DF: 'brasilia', MG: 'belo-horizonte', BA: 'salvador' };
 const nomeEstado: Record<string, string> = { MT: 'Mato Grosso', GO: 'Goiás', DF: 'Distrito Federal', MG: 'Minas Gerais', BA: 'Bahia' };
 const rotuloCidade: Record<string, { dx: number; dy: number; anchor: string }> = {
-  cuiaba: { dx: 14, dy: 22, anchor: 'start' },
+  cuiaba: { dx: -4, dy: 26, anchor: 'middle' },
+  'barra-do-garcas': { dx: 0, dy: -13, anchor: 'middle' },
   goiania: { dx: -14, dy: 24, anchor: 'end' },
   brasilia: { dx: 12, dy: -10, anchor: 'start' },
   'belo-horizonte': { dx: 0, dy: 26, anchor: 'middle' },

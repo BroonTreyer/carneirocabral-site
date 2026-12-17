@@ -19,7 +19,7 @@ export const NUMEROS = [
   { valor: 25000, prefixo: '+', rotulo: 'processos acompanhados' },
   { valor: 9000, prefixo: '+', rotulo: 'clientes atendidos' },
   { valor: 11, prefixo: '', rotulo: 'advogados na equipe' },
-  { valor: 5, prefixo: '', rotulo: 'capitais com escritório' },
+  { valor: 6, prefixo: '', rotulo: 'cidades com escritório' },
 ];
 
 // EQUIPE — preencher com dados e fotos REAIS. O carrossel só aparece quando houver pessoas aqui.
@@ -41,18 +41,23 @@ export const CREDITOS = [
   { foto: 'Ponte JK ao entardecer, Brasília', autor: 'Arley Cruzper', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Ponte_JK_em_Bras%C3%ADlia_no_entardecer.jpg' },
   { foto: 'Praça Cívica, Goiânia', autor: 'Boaventuravinicius', licenca: 'CC BY-SA 3.0', link: 'https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_C%C3%ADvica_em_Outubro_de_2026.jpg' },
   { foto: 'Vista aérea do centro de Cuiabá', autor: 'Fabio Gomes', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Cuiab%C3%A1_-_%C3%A1rea_central.jpg' },
+  { foto: 'Barra do Garças vista do Parque Estadual da Serra Azul', autor: 'Wellyngton Nunes', licenca: 'CC BY-SA 3.0', link: 'https://commons.wikimedia.org/wiki/File:Parque_Estadual_da_Serra_azul_09.JPG' },
   { foto: 'Igreja São Francisco de Assis (Pampulha), Belo Horizonte', autor: 'Allan Vigiano', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Vista_da_Igrejinha_da_Pampulha_(Igreja_de_S%C3%A3o_Francisco_de_Assis).JPG' },
   { foto: 'Farol da Barra, Salvador', autor: 'Paul R. Burley', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg' },
   { foto: 'Saguão de check-in de aeroporto', autor: 'Arne Müseler', licenca: 'CC BY-SA 3.0 DE', link: 'https://commons.wikimedia.org/wiki/File:Sao_paulo_airport_GRU_terminal_2_check-in_D.jpg' },
   { foto: 'Colheita de soja em Rondonópolis (MT)', autor: 'Roosevelt Pinheiro/Agência Brasil', licenca: 'CC BY 3.0 BR', link: 'https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_(Roosevelt_Pinheiro)_28mar09.jpg' },
 ];
 
+/** exibicao/e164 = número mostrado; whatsapp = para onde vão os botões de WhatsApp (pode ser outro número). */
 export type Telefone = { exibicao: string; e164: string; whatsapp: string };
 
 // 17/12/2026: o número principal é o WhatsApp conectado ao atendimento. Ao trocar aqui, o site inteiro acompanha.
-export const TELEFONES: Record<'principal' | 'cuiaba', Telefone> = {
+// Os números de Brasília e MT ainda NÃO têm WhatsApp (conferido em 17/12/2026): por isso o campo whatsapp deles aponta para o
+// principal. Quando a linha for ativada, troque só o campo whatsapp pelo próprio número.
+export const TELEFONES: Record<'principal' | 'brasilia' | 'mt', Telefone> = {
   principal: { exibicao: '(62) 99244-0098', e164: '+5562992440098', whatsapp: '5562992440098' },
-  cuiaba: { exibicao: '(65) 93618-1181', e164: '+5565936181181', whatsapp: '5565936181181' },
+  brasilia: { exibicao: '(61) 94756-0384', e164: '+5561947560384', whatsapp: '5562992440098' },
+  mt: { exibicao: '(65) 94300-4473', e164: '+5565943004473', whatsapp: '5562992440098' },
 };
 
 export type Cidade = {
@@ -93,7 +98,7 @@ export const CIDADES: Cidade[] = [
     nome: 'Cuiabá',
     uf: 'MT',
     estado: 'Mato Grosso',
-    telefone: TELEFONES.cuiaba,
+    telefone: TELEFONES.mt,
     lat: -15.601,
     lon: -56.0974,
     endereco: '',
@@ -106,11 +111,28 @@ export const CIDADES: Cidade[] = [
     legenda: 'Centro de Cuiabá',
   },
   {
+    slug: 'barra-do-garcas',
+    nome: 'Barra do Garças',
+    uf: 'MT',
+    estado: 'Mato Grosso',
+    telefone: TELEFONES.mt,
+    lat: -15.89,
+    lon: -52.2567,
+    endereco: '',
+    texto: [
+      'Em Barra do Garças, atendemos pessoas, empresas e produtores do Vale do Araguaia, dos dois lados do rio, com reuniões presenciais agendadas e acompanhamento a distância quando for mais prático para o cliente.',
+      'Acompanhamos processos na Justiça estadual, inclusive nos Juizados Especiais, na Justiça Federal e na Justiça do Trabalho, além do trabalho consultivo, que resolve muitos problemas antes que cheguem ao Judiciário.',
+    ],
+    tribunais: ['Tribunal de Justiça de Mato Grosso (TJMT)', 'Justiça Federal em Mato Grosso (TRF1)', 'Tribunal Regional do Trabalho da 23ª Região'],
+    foto: 'barra-do-garcas-serra-azul',
+    legenda: 'Barra do Garças vista do Parque Estadual da Serra Azul',
+  },
+  {
     slug: 'brasilia',
     nome: 'Brasília',
     uf: 'DF',
     estado: 'Distrito Federal',
-    telefone: TELEFONES.principal,
+    telefone: TELEFONES.brasilia,
     lat: -15.7939,
     lon: -47.8828,
     endereco: '',
@@ -165,8 +187,15 @@ export const listar = lista;
 /** Um item por telefone, com as cidades que ele atende. */
 export const CANAIS = Object.values(TELEFONES).map((telefone) => {
   const cidades = CIDADES.filter((c) => c.telefone === telefone);
-  return { telefone, rotulo: lista(cidades.map((c) => c.nome)), ufs: cidades.map((c) => c.uf) };
+  return { telefone, rotulo: lista(cidades.map((c) => c.nome)), ufs: [...new Set(cidades.map((c) => c.uf))] };
 });
+/** Um item por número que TEM WhatsApp, com as cidades atendidas por ele. */
+export const ZAPS = Object.values(TELEFONES).filter((t) => t.e164 === `+${t.whatsapp}`).map((telefone) => {
+  const cidades = CIDADES.filter((c) => c.telefone.whatsapp === telefone.whatsapp);
+  return { telefone, rotulo: cidades.length === CIDADES.length ? 'Todas as cidades' : lista(cidades.map((c) => c.nome)) };
+});
+/** Telefones sem WhatsApp próprio: aparecem como ligação. */
+export const SO_TELEFONE = CANAIS.filter((c) => c.telefone.e164 !== `+${c.telefone.whatsapp}`);
 
 // ÁREAS DE ATUAÇÃO — confirmar com o escritório antes de publicar.
 export type Area = {

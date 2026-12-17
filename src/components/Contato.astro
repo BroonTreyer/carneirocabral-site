@@ -1,5 +1,5 @@
 ---
-import { SITE, CANAIS, CIDADES } from '../data/site';
+import { SITE, ZAPS, SO_TELEFONE, CIDADES } from '../data/site';
 interface Props { cidadePadrao?: string }
 const { cidadePadrao = '' } = Astro.props;
 const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.');
@@ -10,10 +10,18 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
       <h2 id="contato-titulo" class="titulo titulo--claro">Fale com o escritório</h2>
       <p class="paragrafo paragrafo--claro">Conte brevemente o que está acontecendo. Respondemos para marcar uma conversa, presencial ou por videochamada.</p>
       <ul class="canais">
-        {CANAIS.map((c) => (
+        {ZAPS.map((c) => (
           <li>
             <a class="canal" href={`https://wa.me/${c.telefone.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
-              <span class="canal__rotulo">WhatsApp {c.rotulo}</span>
+              <span class="canal__rotulo">WhatsApp · {c.rotulo}</span>
+              <span class="canal__valor">{c.telefone.exibicao}</span>
+            </a>
+          </li>
+        ))}
+        {SO_TELEFONE.map((c) => (
+          <li>
+            <a class="canal" href={`tel:${c.telefone.e164}`}>
+              <span class="canal__rotulo">Telefone · {c.rotulo}</span>
               <span class="canal__valor">{c.telefone.exibicao}</span>
             </a>
           </li>
@@ -47,7 +55,7 @@ const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um ate
         <label for="f-msg">Resumo do caso</label>
         <textarea id="f-msg" name="mensagem" rows="4" required></textarea>
       </div>
-      <p class="formulario__aviso">Ao enviar, a mensagem abre no WhatsApp do escritório da cidade escolhida. Seus dados são usados apenas para responder ao seu contato, conforme a <a href="/privacidade/">política de privacidade</a>.</p>
+      <p class="formulario__aviso">Ao enviar, a mensagem abre no WhatsApp do escritório. Seus dados são usados apenas para responder ao seu contato, conforme a <a href="/privacidade/">política de privacidade</a>.</p>
       <p class="formulario__erro" role="alert" hidden></p>
       <button class="botao botao--ouro" type="submit">Enviar pelo WhatsApp</button>
     </form>

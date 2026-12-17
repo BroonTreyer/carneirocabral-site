@@ -1,14 +1,14 @@
 ---
 import Icone from './Icone.astro';
-import { CANAIS } from '../data/site';
+import { ZAPS } from '../data/site';
 const msg = encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.');
 ---
 <div class="zap" data-zap>
-  <div class="zap__painel" id="zap-painel" role="dialog" aria-label="Escolha o escritório para conversar pelo WhatsApp" hidden>
+  <div class="zap__painel" id="zap-painel" role="dialog" aria-label="Conversar com o escritório pelo WhatsApp" hidden>
     <p class="zap__titulo">Fale pelo WhatsApp</p>
-    <p class="zap__texto">Escolha o escritório mais próximo de você.</p>
+    <p class="zap__texto">{ZAPS.length > 1 ? 'Escolha o escritório mais próximo de você.' : 'Este número atende todas as nossas cidades.'}</p>
     <ul class="zap__lista">
-      {CANAIS.map((o) => (
+      {ZAPS.map((o) => (
         <li>
           <a class="zap__opcao" href={`https://wa.me/${o.telefone.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
             <span class="zap__cidade">{o.rotulo}</span>

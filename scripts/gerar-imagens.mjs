@@ -47,9 +47,9 @@ const og = (w, h, file, extra = '') => shot(`<div style="width:${w}px;height:${h
 <div style="display:flex;align-items:center;gap:18px;margin-top:10px;font-size:${h*0.038}px;letter-spacing:9px"><span style="width:70px;height:2px;background:#b8924a"></span>ADVOGADOS ASSOCIADOS<span style="width:70px;height:2px;background:#b8924a"></span></div>
 ${extra}</div>
 <div style="background:linear-gradient(180deg,rgba(255,214,150,.28),transparent 45%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,#7a5536 0 16px,#5e3f27 16px 22px,#2a1b10 22px 27px)"></div></div>`, w, h, file);
-await og(1200, 630, 'public/og.png', `<div style="margin-top:26px;font-family:Corm;font-size:30px;font-weight:500;color:#4a5163">Goiânia · Cuiabá · Brasília · Belo Horizonte · Salvador</div>`);
+await og(1200, 630, 'public/og.png', `<div style="margin-top:26px;font-family:Corm;font-size:30px;font-weight:500;color:#4a5163">Goiânia · Cuiabá · Barra do Garças · Brasília · Belo Horizonte · Salvador</div>`);
 // capa do Facebook 1640x624 (área segura central)
-await og(1640, 624, 'marca/facebook-capa.png', `<div style="margin-top:22px;font-family:Corm;font-size:32px;font-weight:500;color:#4a5163">Atendimento jurídico em Goiânia, Cuiabá, Brasília, Belo Horizonte e Salvador</div>`);
+await og(1640, 624, 'marca/facebook-capa.png', `<div style="margin-top:22px;font-family:Corm;font-size:32px;font-weight:500;color:#4a5163">Atendimento jurídico em Goiânia, Cuiabá, Barra do Garças, Brasília, Belo Horizonte e Salvador</div>`);
 await b.close();
 fs.unlinkSync('public/mask.tmp.svg');
 console.log('ok');
