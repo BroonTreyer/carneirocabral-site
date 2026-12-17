@@ -28,8 +28,7 @@ export type Pessoa = { nome: string; cargo: string; oab: string; foto: string; c
 // Na versão publicada só aparece quem tiver NOME preenchido. Na prévia (PREVIA_EQUIPE=1) aparecem todos.
 export const EQUIPE: Pessoa[] = [
   { nome: 'Matheus Carneiro', cargo: 'Advogado', oab: '', foto: 'advogado-1.jpg' },
-  // 17/12/2026: nome retirado a pedido; a foto só volta ao ar quando houver o nome de quem está nela
-  { nome: '', cargo: 'Advogado', oab: '', foto: 'advogado-2.jpg' },
+  { nome: 'Bruno César', cargo: 'Advogado', oab: '', foto: 'advogado-2.jpg' },
   { nome: 'Daniela Martins', cargo: 'Advogada', oab: '', foto: 'advogado-3.jpg' },
   { nome: 'Victória Avellar', cargo: 'Advogada', oab: '', foto: 'advogado-4.jpg' },
   { nome: 'Pedro Krust', cargo: 'Advogado', oab: '', foto: 'advogado-5.jpg' },
@@ -42,6 +41,8 @@ export const CREDITOS = [
   { foto: 'Ponte JK ao entardecer, Brasília', autor: 'Arley Cruzper', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Ponte_JK_em_Bras%C3%ADlia_no_entardecer.jpg' },
   { foto: 'Praça Cívica, Goiânia', autor: 'Boaventuravinicius', licenca: 'CC BY-SA 3.0', link: 'https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_C%C3%ADvica_em_Outubro_de_2026.jpg' },
   { foto: 'Vista aérea do centro de Cuiabá', autor: 'Fabio Gomes', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Cuiab%C3%A1_-_%C3%A1rea_central.jpg' },
+  { foto: 'Igreja São Francisco de Assis (Pampulha), Belo Horizonte', autor: 'Allan Vigiano', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Vista_da_Igrejinha_da_Pampulha_(Igreja_de_S%C3%A3o_Francisco_de_Assis).JPG' },
+  { foto: 'Farol da Barra, Salvador', autor: 'Paul R. Burley', licenca: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg' },
   { foto: 'Saguão de check-in de aeroporto', autor: 'Arne Müseler', licenca: 'CC BY-SA 3.0 DE', link: 'https://commons.wikimedia.org/wiki/File:Sao_paulo_airport_GRU_terminal_2_check-in_D.jpg' },
   { foto: 'Colheita de soja em Rondonópolis (MT)', autor: 'Roosevelt Pinheiro/Agência Brasil', licenca: 'CC BY 3.0 BR', link: 'https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_(Roosevelt_Pinheiro)_28mar09.jpg' },
 ];
@@ -135,8 +136,8 @@ export const CIDADES: Cidade[] = [
       'Acompanhamos processos na Justiça estadual, inclusive nos Juizados Especiais, na Justiça Federal e na Justiça do Trabalho em Minas Gerais, além do trabalho consultivo, que resolve muitos problemas antes que cheguem ao Judiciário.',
     ],
     tribunais: ['Tribunal de Justiça de Minas Gerais (TJMG)', 'Justiça Federal em Minas Gerais (TRF6)', 'Tribunal Regional do Trabalho da 3ª Região'],
-    foto: 'escritorio-reuniao',
-    legenda: 'Sala de reunião do Carneiro Cabral',
+    foto: 'belo-horizonte-pampulha',
+    legenda: 'Igreja da Pampulha, Belo Horizonte',
   },
   {
     slug: 'salvador',
@@ -152,8 +153,8 @@ export const CIDADES: Cidade[] = [
       'Acompanhamos processos na Justiça estadual, inclusive nos Juizados Especiais, na Justiça Federal e na Justiça do Trabalho na Bahia, além do trabalho consultivo, que resolve muitos problemas antes que cheguem ao Judiciário.',
     ],
     tribunais: ['Tribunal de Justiça da Bahia (TJBA)', 'Justiça Federal na Bahia (TRF1)', 'Tribunal Regional do Trabalho da 5ª Região'],
-    foto: 'escritorio-recepcao',
-    legenda: 'Recepção do Carneiro Cabral',
+    foto: 'salvador-farol-da-barra',
+    legenda: 'Farol da Barra, Salvador',
   },
 ];
 
