@@ -56,7 +56,8 @@ await p.mouse.wheel(0, 1200); await p.waitForTimeout(900);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.zap')).opacity === '1'), 'WhatsApp flutuante aparece ao rolar');
 await p.click('.zap__botao'); ok(await p.isVisible('.zap__painel'), 'painel do WhatsApp abre');
 ok((await p.$$eval('a[href*="wa.me"]', a => a.map(x => x.href))).every(h => h.includes('wa.me/5562992440098')), 'todo botão de WhatsApp vai para uma linha que existe');
-ok((await p.$$eval('a[href^="tel:"]', a => a.map(x => x.textContent))).join().includes('(61) 94756-0384') && (await p.content()).includes('(65) 94300-4473'), 'telefones de Brasília e MT aparecem');
+const conteudo = await p.content();
+ok((await p.$$eval('a[href^="tel:"]', a => a.map(x => x.textContent))).join().includes('(61) 94756-0384') && ['(65) 94300-4473', '(31) 93621-0495', '(71) 92748-0152'].every((n) => conteudo.includes(n)), 'telefones de Brasília, MT, BH e Salvador aparecem');
 await p.keyboard.press('Escape'); ok(!(await p.isVisible('.zap__painel')), 'Esc fecha o painel');
 // 5. FAQ abre
 await p.click('#perguntas summary'); ok(await p.isVisible('#perguntas details[open] p'), 'pergunta frequente abre');

@@ -52,12 +52,14 @@ export const CREDITOS = [
 export type Telefone = { exibicao: string; e164: string; whatsapp: string };
 
 // 17/12/2026: o número principal é o WhatsApp conectado ao atendimento. Ao trocar aqui, o site inteiro acompanha.
-// Os números de Brasília e MT ainda NÃO têm WhatsApp (conferido em 17/12/2026): por isso o campo whatsapp deles aponta para o
-// principal. Quando a linha for ativada, troque só o campo whatsapp pelo próprio número.
-export const TELEFONES: Record<'principal' | 'brasilia' | 'mt', Telefone> = {
+// Os números de Brasília, MT, BH e Salvador ainda NÃO têm WhatsApp conferido (17/12/2026): por isso o campo whatsapp deles aponta
+// para o principal. Quando a linha for ativada, troque só o campo whatsapp pelo próprio número.
+export const TELEFONES: Record<'principal' | 'brasilia' | 'mt' | 'bh' | 'salvador', Telefone> = {
   principal: { exibicao: '(62) 99244-0098', e164: '+5562992440098', whatsapp: '5562992440098' },
   brasilia: { exibicao: '(61) 94756-0384', e164: '+5561947560384', whatsapp: '5562992440098' },
   mt: { exibicao: '(65) 94300-4473', e164: '+5565943004473', whatsapp: '5562992440098' },
+  bh: { exibicao: '(31) 93621-0495', e164: '+5531936210495', whatsapp: '5562992440098' },
+  salvador: { exibicao: '(71) 92748-0152', e164: '+5571927480152', whatsapp: '5562992440098' },
 };
 
 export type Cidade = {
@@ -149,7 +151,7 @@ export const CIDADES: Cidade[] = [
     nome: 'Belo Horizonte',
     uf: 'MG',
     estado: 'Minas Gerais',
-    telefone: TELEFONES.principal,
+    telefone: TELEFONES.bh,
     lat: -19.9167,
     lon: -43.9345,
     endereco: '',
@@ -166,7 +168,7 @@ export const CIDADES: Cidade[] = [
     nome: 'Salvador',
     uf: 'BA',
     estado: 'Bahia',
-    telefone: TELEFONES.principal,
+    telefone: TELEFONES.salvador,
     lat: -12.9777,
     lon: -38.5016,
     endereco: '',
