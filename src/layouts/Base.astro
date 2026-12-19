@@ -14,7 +14,7 @@ import '../styles/artigos.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import WhatsappFlutuante from '../components/WhatsappFlutuante.astro';
-import { SITE, CIDADES, TELEFONES, CANAIS, EQUIPE, NUMEROS } from '../data/site';
+import { SITE, CIDADES, TELEFONES, CANAIS, EQUIPE, NUMEROS, MOSTRAR_EQUIPE } from '../data/site';
 
 interface Props {
   titulo: string;
@@ -52,7 +52,7 @@ const organizacao = {
   contactPoint: CANAIS.map((c) => ({ '@type': 'ContactPoint', telephone: c.telefone.e164, contactType: 'customer service', areaServed: c.ufs, availableLanguage: 'Portuguese' })),
   sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
   numberOfEmployees: { '@type': 'QuantitativeValue', value: NUMEROS.find((n) => n.rotulo.includes('advogados'))?.valor },
-  employee: EQUIPE.filter((p) => p.nome).map((p) => ({ '@type': 'Person', name: p.nome, jobTitle: p.cargo })),
+  employee: EQUIPE.filter((p) => MOSTRAR_EQUIPE && p.nome).map((p) => ({ '@type': 'Person', name: p.nome, jobTitle: p.cargo })),
 };
 ---
 <!doctype html>

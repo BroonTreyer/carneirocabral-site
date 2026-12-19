@@ -2,12 +2,12 @@
 // Carrossel da equipe: retratos grandes, passando sozinho em loop infinito.
 // Na versão publicada só aparece quem tiver NOME preenchido em EQUIPE (src/data/site.ts).
 import { Image } from 'astro:assets';
-import { EQUIPE } from '../data/site';
+import { EQUIPE, MOSTRAR_EQUIPE } from '../data/site';
 import type { ImageMetadata } from 'astro';
 const arquivos = import.meta.glob<{ default: ImageMetadata }>('../assets/equipe/*.{jpg,jpeg,png,webp}', { eager: true });
 const fotoDe = (nome: string) => Object.entries(arquivos).find(([p]) => p.endsWith('/' + nome))?.[1].default;
 const previa = process.env.PREVIA_EQUIPE === '1';
-const pessoas = EQUIPE.map((p) => ({ ...p, img: fotoDe(p.foto) })).filter((p) => p.img && (p.nome || previa));
+const pessoas = EQUIPE.map((p) => ({ ...p, img: fotoDe(p.foto) })).filter((p) => MOSTRAR_EQUIPE && p.img && (p.nome || previa));
 // a lista é repetida uma vez para o loop não ter "volta ao início" visível
 const voltas = [0, 1];
 ---

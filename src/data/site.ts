@@ -26,6 +26,8 @@ export const NUMEROS = [
 // foto: arquivo em src/assets/equipe/ (ex.: 'nome-sobrenome.jpg'), padronizado com scripts/padronizar-equipe.mjs.
 export type Pessoa = { nome: string; cargo: string; oab: string; foto: string; cidade?: string };
 // Na versão publicada só aparece quem tiver NOME preenchido. Na prévia (PREVIA_EQUIPE=1) aparecem todos.
+// 19/12/2026: carrossel OCULTO a pedido do escritório (nenhum advogado aparece). Para voltar, trocar para true.
+export const MOSTRAR_EQUIPE = false;
 export const EQUIPE: Pessoa[] = [
   { nome: 'Matheus Carneiro', cargo: 'Advogado', oab: '', foto: 'advogado-1.jpg' },
   { nome: 'Bruno César', cargo: 'Advogado', oab: '', foto: 'advogado-2.jpg' },
